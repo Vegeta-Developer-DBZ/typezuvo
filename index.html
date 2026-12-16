@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeZuvo - Typing Speed Test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Type<span>Zuvo</span></div>
+  <nav>
+    <button id="testBtn" class="active">Test</button>
+    <button id="aboutBtn">About</button>
+    <button id="setBtn">⚙ Settings</button>
+  </nav>
+</header>
+
+<main>
+  <section id="testPage">
+    <div class="bar">
+      <div class="group"><button id="punct">@ punctuation</button><button id="nums"># numbers</button></div>
+      <div class="group">
+        <button class="mode active" data-mode="time">◷ time</button><button class="mode" data-mode="words">A words</button><button class="mode" data-mode="quote">❝ quote</button><button class="mode" data-mode="zen">▲ zen</button><button class="mode" data-mode="custom">✎ custom</button>
+      </div>
+      <div class="group" id="values"></div>
+    </div>
+    <br>
+    <div id="game">
+      <div class="stats"><span id="counter">30</span><span id="live">0 WPM</span></div>
+      <br>
+      <div id="words"></div>
+      <input id="input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div id="result" class="hidden">
+      <div class="top">
+        <div><small>wpm</small><b id="wpm"></b><small>acc</small><b id="acc"></b></div>
+        <svg id="chart" viewBox="0 0 700 220"></svg>
+      </div>
+      <div class="info">
+        <div><small>test type</small><em id="type"></em></div>
+        <div><small>raw</small><em id="raw"></em></div>
+        <div><small>characters</small><em id="chars" title="correct / incorrect / extra / missed"></em></div>
+        <div><small>consistency</small><em id="cons"></em></div>
+        <div><small>time</small><em id="time"></em></div>
+        <div><small>best wpm</small><em id="best"></em></div>
+      </div>
+      <p class="center legend">solid: wpm · dashed: raw · grey: speed each second · ✕: errors</p>
+      <div class="center"><button id="next">› Next test</button> <button id="repeat">⏪ Repeat same words</button></div>
+    </div>
+    <div class="center"><br><button id="restart">↻ Restart (Tab)</button></div>
+  </section>
+
+  <section id="setPage" class="card hidden">
+    <h2>Theme</h2>
+    <div id="themes"></div>
+    <h3>Make your own</h3>
+    <label>Background <input type="color" id="c-bg"></label>
+    <label>Text <input type="color" id="c-text"></label>
+    <label>Main color <input type="color" id="c-accent"></label>
+    <label>Second color <input type="color" id="c-accent2"></label>
+  </section>
+
+  <section id="aboutPage" class="card hidden">
+    <h2>About TypeZuvo</h2>
+    <p>TypeZuvo is a simple typing speed test. Pick a time or word count, then start typing.</p>
+    <p><b>WPM</b> means words per minute (5 characters = 1 word). <b>Accuracy</b> is the share of keys you typed correctly.</p>
+  </section>
+</main>
+
+<footer>© 2026 TypeZuvo</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

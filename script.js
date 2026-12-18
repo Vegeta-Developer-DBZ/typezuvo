@@ -59,7 +59,7 @@ function caret() {
   const x = s.offsetLeft + (inside || s === el ? 0 : s.offsetWidth);
   pointer.style.height = s.offsetHeight + "px";
   pointer.style.transform = "translate(" + x + "px," + s.offsetTop + "px)";
-  box.scrollTop = Math.max(0, el.offsetTop - 60);
+  box.scrollTop = Math.max(0, el.offsetTop - el.offsetHeight);
 }
 
 function reset(same) {
@@ -104,7 +104,7 @@ function count(word, typed, full) {
 
 function sample(t) {
   const span = t - lastTime;
-  samples.push({ t, wpm: currentWpm(t), raw: Math.round(keys * 12 / t), burst: Math.round((keys - lastKeys) * 12 / span), errors });
+  samples.push({ t, wpm: currentWpm(t), raw: Math.round(keys * 12 / Math.max(t, 1)), burst: Math.round((keys - lastKeys) * 12 / span), errors });
   lastKeys = keys; lastTime = t; errors = 0;
 }
 
@@ -150,7 +150,7 @@ function finish() {
   $("wpm").textContent = wpm;
   $("acc").textContent = accuracy + "%";
   $("type").textContent = mode === "time" || mode === "words" ? mode + " " + value : mode;
-  $("raw").textContent = Math.round(keys * 12 / t);
+  $("raw").textContent = Math.round(keys * 12 / Math.max(t, 1));
   $("chars").textContent = counts.join("/");
   $("cons").textContent = Math.round(100 * (1 - Math.tanh(cov + cov ** 3 / 3 + cov ** 5 / 5))) + "%";
   $("time").textContent = Math.round(t) + "s";
@@ -183,7 +183,7 @@ input.addEventListener("input", e => {
   const word = mode === "zen" ? typed : words[index];
   words[index] = word;
 
-  if (e.inputType && e.inputType.startsWith("insert")) {
+  if (typed && e.inputType && e.inputType.startsWith("insert")) {
     keys++;
     if (space ? typed === word : typed[typed.length - 1] === word[typed.length - 1]) goodKeys++;
     else errors++;
@@ -213,6 +213,8 @@ input.addEventListener("input", e => {
   }
   caret();
 });
+
+input.addEventListener("paste", e => e.preventDefault());
 
 const options = { time: [15, 30, 60, 120], words: [10, 25, 50, 100] };
 
@@ -308,6 +310,7 @@ $("repeat").onclick = () => reset(words.slice());
 box.onclick = () => input.focus();
 document.addEventListener("keydown", e => {
   if ($("testPage").classList.contains("hidden")) return;
+  if (e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.target.tagName !== "INPUT" && !$("game").classList.contains("hidden")) input.focus();
   if (e.key === "Tab") { e.preventDefault(); reset(); }
   if (e.key === "Enter" && e.shiftKey && mode === "zen" && start) { e.preventDefault(); finish(); }
 });
@@ -318,7 +321,8 @@ window.addEventListener("resize", caret);
 document.querySelector(".logo").onclick = () => show("test");
 
 // ---------- On-screen keyboard ----------
-const rows = ["qwertyuiop[]", "asdfghjkl;'", "zxcvbnm,./"];
+const keyEls = Object.create(null);
+const rows = ["1234567890-=", "qwertyuiop[]", "asdfghjkl;'", "zxcvbnm,./"];
 rows.forEach(r => {
   const row = document.createElement("div");
   row.className = "krow";
@@ -327,17 +331,19 @@ rows.forEach(r => {
     k.className = "key";
     k.dataset.key = ch;
     k.textContent = ch;
+    keyEls[ch] = k;
     row.appendChild(k);
   }
   $("keyboard").appendChild(row);
 });
 const spaceRow = document.createElement("div");
 spaceRow.className = "krow";
-spaceRow.innerHTML = '<div class="key space" data-key=" ">default</div>';
+spaceRow.innerHTML = '<div class="key space" data-key=" ">space</div>';
+keyEls[" "] = spaceRow.firstChild;
 $("keyboard").appendChild(spaceRow);
 
 function keyFor(e) {
-  return document.querySelector('.key[data-key="' + (e.key === " " ? " " : e.key.toLowerCase()) + '"]');
+  return keyEls[e.key === " " ? " " : (e.key || "").toLowerCase()];
 }
 document.addEventListener("keydown", e => { const k = keyFor(e); if (k) k.classList.add("press"); });
 document.addEventListener("keyup", e => { const k = keyFor(e); if (k) k.classList.remove("press"); });

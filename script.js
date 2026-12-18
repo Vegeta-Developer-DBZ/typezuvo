@@ -316,3 +316,40 @@ reset();
 window.addEventListener("resize", caret);
 
 document.querySelector(".logo").onclick = () => show("test");
+
+// ---------- On-screen keyboard ----------
+const rows = ["qwertyuiop[]", "asdfghjkl;'", "zxcvbnm,./"];
+rows.forEach(r => {
+  const row = document.createElement("div");
+  row.className = "krow";
+  for (const ch of r) {
+    const k = document.createElement("div");
+    k.className = "key";
+    k.dataset.key = ch;
+    k.textContent = ch;
+    row.appendChild(k);
+  }
+  $("keyboard").appendChild(row);
+});
+const spaceRow = document.createElement("div");
+spaceRow.className = "krow";
+spaceRow.innerHTML = '<div class="key space" data-key=" ">default</div>';
+$("keyboard").appendChild(spaceRow);
+
+function keyFor(e) {
+  return document.querySelector('.key[data-key="' + (e.key === " " ? " " : e.key.toLowerCase()) + '"]');
+}
+document.addEventListener("keydown", e => { const k = keyFor(e); if (k) k.classList.add("press"); });
+document.addEventListener("keyup", e => { const k = keyFor(e); if (k) k.classList.remove("press"); });
+
+// clicking a key on the screen types it too
+$("keyboard").addEventListener("pointerdown", e => {
+  const k = e.target.closest(".key");
+  if (!k || done) return;
+  e.preventDefault();
+  k.classList.add("press");
+  setTimeout(() => k.classList.remove("press"), 150);
+  input.value += k.dataset.key;
+  input.dispatchEvent(new InputEvent("input", { inputType: "insertText" }));
+  input.focus();
+});

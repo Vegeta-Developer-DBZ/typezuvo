@@ -11,7 +11,7 @@ button.active { color:var(--accent); font-weight:700; }
 main { flex:1; display:flex; flex-direction:column; justify-content:center; gap:24px; }
 .bar { background:var(--card); border-radius:12px; padding:8px; display:flex; justify-content:center; flex-wrap:wrap; gap:4px; }
 .stats { display:flex; gap:28px; color:var(--accent); font-size:22px; font-weight:700; }
-#words { position:relative; height:132px; overflow:hidden; display:flex; flex-wrap:wrap; align-content:flex-start; font:24px/44px Consolas,monospace; color:var(--muted); cursor:text; }
+#words { position:relative; height:180px; overflow:hidden; display:flex; flex-wrap:wrap; align-content:flex-start; font:36px/60px Consolas,monospace; color:var(--muted); cursor:text; }
 .word { margin:0 7px; }
 .ok { color:var(--text); }
 .bad { color:var(--wrong); }

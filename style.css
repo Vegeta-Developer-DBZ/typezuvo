@@ -49,3 +49,12 @@ button:disabled { opacity:.35; cursor:default; }
 #themes { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 20px; }
 label { display:flex; justify-content:space-between; align-items:center; max-width:280px; margin-top:8px; }
 .logo { cursor: pointer; }
+
+/* ---------- On-screen keyboard ---------- */
+#keyboard { margin:40px auto 0; display:flex; flex-direction:column; align-items:center; gap:8px; user-select:none; }
+.krow { display:flex; gap:8px; }
+.krow:nth-child(2) { margin-left:30px; }
+.krow:nth-child(3) { margin-left:80px; }
+.key { width:46px; height:46px; border-radius:8px; background:var(--card); color:var(--muted); display:flex; align-items:center; justify-content:center; font-size:16px; cursor:pointer; transition:transform .12s ease, background .12s, color .12s, box-shadow .12s; }
+.key.space { width:340px; font-size:11px; }
+.key.press { transform:translateY(-8px) scale(1.18); background:var(--accent); color:var(--bg); box-shadow:0 10px 24px color-mix(in srgb, var(--accent) 55%, transparent); }

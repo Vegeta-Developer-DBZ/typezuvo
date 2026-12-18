@@ -108,3 +108,10 @@ button:focus-visible { outline:2px solid var(--accent2); outline-offset:2px; }
   .word .ok, .word .bad, #pointer.idle, #result:not(.hidden) { animation:none; }
   #pointer { transition:none; }
 }
+
+#scare { position:fixed; inset:0; z-index:100; background:#000; display:flex; align-items:center; justify-content:center; overflow:hidden; animation:scarebg 1.3s ease-out forwards; }
+#scare::after { content:""; position:absolute; inset:0; background:radial-gradient(circle at center, transparent 35%, #000 100%); pointer-events:none; }
+#scare img { width:100vw; height:105vh; object-fit:contain; animation:scarezoom .09s cubic-bezier(.1,.9,.2,1), scaretremble .05s linear .09s 22 alternate; filter:contrast(1.35) brightness(1.05); }
+@keyframes scarebg { 0% { background:#c00000; opacity:1; } 8% { background:#000; } 88% { opacity:1; } 100% { opacity:0; } }
+@keyframes scarezoom { from { transform:scale(.25); } to { transform:scale(1.15); } }
+@keyframes scaretremble { from { transform:scale(1.15) translate(-8px,4px) rotate(-.6deg); } to { transform:scale(1.15) translate(8px,-4px) rotate(.6deg); } }

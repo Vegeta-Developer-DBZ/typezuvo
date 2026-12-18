@@ -41,13 +41,15 @@ function addWords(n, same) {
 }
 
 function draw(el, word, typed) {
-  el.innerHTML = "";
   const length = Math.max(word.length, typed.length);
+  while (el.children.length < length) el.appendChild(document.createElement("span"));
+  while (el.children.length > length) el.lastChild.remove();
   for (let i = 0; i < length; i++) {
-    const s = document.createElement("span");
-    s.textContent = word[i] || typed[i];
-    if (i < typed.length) s.className = typed[i] === word[i] ? "ok" : "bad";
-    el.appendChild(s);
+    const s = el.children[i];
+    const ch = word[i] || typed[i];
+    if (s.textContent !== ch) s.textContent = ch;
+    const cls = i < typed.length ? (typed[i] === word[i] ? "ok" : "bad") : "";
+    if (s.className !== cls) s.className = cls;
   }
 }
 
@@ -60,6 +62,7 @@ function caret() {
   pointer.style.height = s.offsetHeight + "px";
   pointer.style.transform = "translate(" + x + "px," + s.offsetTop + "px)";
   box.scrollTop = Math.max(0, el.offsetTop - el.offsetHeight);
+  let idleTimer;
 }
 
 function reset(same) {
@@ -130,6 +133,15 @@ function chart() {
   $("chart").innerHTML = out;
 }
 
+function countUp(el, to, suffix = "") {
+  const t0 = performance.now(), dur = 700;
+  (function step(now) {
+    const p = Math.min((now - t0) / dur, 1);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
 function finish() {
   if (done) return;
   done = true;
@@ -148,8 +160,8 @@ function finish() {
     best = Math.max(wpm, Number(localStorage.getItem(name)) || 0);
     localStorage.setItem(name, best);
   } catch (e) {}
-  $("wpm").textContent = wpm;
-  $("acc").textContent = accuracy + "%";
+  countUp($("wpm"), wpm);
+  countUp($("acc"), accuracy, "%");
   $("type").textContent = mode === "time" || mode === "words" ? mode + " " + value : mode;
   $("raw").textContent = Math.round(keys * 12 / Math.max(t, 1));
   $("chars").textContent = counts.join("/");

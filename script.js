@@ -412,3 +412,77 @@ $("keyboard").addEventListener("pointerdown", e => {
   input.dispatchEvent(new InputEvent("input", { inputType: "insertText" }));
   input.focus();
 });
+
+
+const scareImgs = ["images/scare-face.svg", "images/scare-watcher.svg"];
+let scareOn = true, scareSound = true;
+try { const s = JSON.parse(localStorage.getItem("typezuvo-scare")); if (s) { scareOn = s.on; scareSound = s.sound; } } catch (e) {}
+$("scareToggle").checked = scareOn;
+$("scareSoundToggle").checked = scareSound;
+function saveScare() {
+  scareOn = $("scareToggle").checked;
+  scareSound = $("scareSoundToggle").checked;
+  try { localStorage.setItem("typezuvo-scare", JSON.stringify({ on: scareOn, sound: scareSound })); } catch (e) {}
+}
+$("scareToggle").onchange = $("scareSoundToggle").onchange = saveScare;
+scareImgs.forEach(src => { new Image().src = src; });
+
+function scareSoundFx() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime, end = now + 1.3;
+    const comp = ctx.createDynamicsCompressor();
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.55, now);
+    master.gain.setValueAtTime(0.55, now + 0.9);
+    master.gain.exponentialRampToValueAtTime(0.001, end);
+    comp.connect(master); master.connect(ctx.destination);
+    const sub = ctx.createOscillator(), sg = ctx.createGain();
+    sub.type = "sine";
+    sub.frequency.setValueAtTime(90, now);
+    sub.frequency.exponentialRampToValueAtTime(35, now + 0.5);
+    sg.gain.setValueAtTime(1, now);
+    sg.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+    sub.connect(sg); sg.connect(comp); sub.start(now); sub.stop(now + 0.6);
+    [1800, 1850, 2530].forEach((f, i) => {
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      const lfo = ctx.createOscillator(), lg = ctx.createGain();
+      o.type = i === 2 ? "square" : "sawtooth";
+      o.frequency.setValueAtTime(f, now);
+      o.frequency.linearRampToValueAtTime(f * 1.35, now + 1.1);
+      lfo.frequency.value = 38; lg.gain.value = 140;
+      lfo.connect(lg); lg.connect(o.frequency);
+      og.gain.value = 0.16;
+      o.connect(og); og.connect(comp);
+      o.start(now); lfo.start(now); o.stop(end); lfo.stop(end);
+    });
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const noise = ctx.createBufferSource(), ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.5, now);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+    noise.buffer = buf; noise.connect(ng); ng.connect(comp); noise.start(now);
+    setTimeout(() => ctx.close(), 1600);
+  } catch (e) {}
+}
+
+function scare(callback) {
+  const box = $("scare"), img = $("scareImg");
+  img.src = pick(scareImgs);
+  box.classList.remove("hidden");
+  [box, img].forEach(el => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
+  if (scareSound) scareSoundFx();
+  setTimeout(() => { box.classList.add("hidden"); callback(); }, 1300);
+}
+
+const baseRoast = roast;
+roast = function (wpm, t) {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (scareOn && !reduce && wpm < 40 && keys >= 10 && t >= 5) {
+    const w = words;
+    setTimeout(() => {
+      if (words === w) scare(() => { if (words === w) baseRoast(wpm, t); });
+    }, 700);
+  } else baseRoast(wpm, t);
+};

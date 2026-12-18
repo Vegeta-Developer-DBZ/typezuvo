@@ -1,4 +1,4 @@
-:root { --bg:#0a0a12; --card:#181826; --text:#ffffff; --muted:#8d8da8; --accent:#ff2fb3; --accent2:#00e5ff; --wrong:#ffb000; }
+:root { --bg:#0a0a12; --card:#181826; --text:#ffffff; --muted:#8d8da8; --accent:#ff2fb3; --accent2:#00e5ff; --wrong:#ff2d2d; }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; min-height:100vh; display:flex; flex-direction:column; }
 header, main, footer { width:min(900px,92%); margin:0 auto; }

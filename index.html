@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TypeZuvo - Typing Speed Test</title>
+<meta name="description" content="TypeZuvo is a free, fast typing speed test. Test your WPM and accuracy with time, words, quote, zen and custom modes, live stats, a results graph and custom themes.">
+<meta name="theme-color" content="#0a0a12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TypeZuvo - Typing Speed Test">
+<meta property="og:description" content="Free typing speed test with WPM, accuracy, consistency graph and custom themes.">
+<meta property="og:url" content="https://vegeta-developer-dbz.github.io/typezuvo/">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ff2fb3%22/%3E%3Cstop offset=%221%22 stop-color=%22%2300e5ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a0a12%22/%3E%3Cpath d=%22M16 18h32L20 46h28%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 </head>
@@ -32,7 +38,7 @@
       <div class="stats"><span id="counter">30</span><span id="live">0 WPM</span></div>
       <br>
       <div id="words"></div>
-      <input id="input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <input id="input" aria-label="Typing input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
       <div id="keyboard"></div>
     </div>
     <div id="result" class="hidden">
@@ -67,7 +73,16 @@
   <section id="aboutPage" class="card hidden">
     <h2>About TypeZuvo</h2>
     <p>TypeZuvo is a simple typing speed test. Pick a time or word count, then start typing.</p>
-    <p><b>WPM</b> means words per minute (5 characters = 1 word). <b>Accuracy</b> is the share of keys you typed correctly.</p>
+    <p><b>WPM</b> means words per minute (5 characters = 1 word). <b>Accuracy</b> is the share of key presses that were correct, so a mistake you fix with backspace still counts against you.</p>
+    <h3>Modes</h3>
+    <p><b>Time</b> and <b>words</b> give you random words. <b>Quote</b> gives a short sentence, <b>zen</b> has no target (press Shift + Enter to finish) and <b>custom</b> lets you paste your own text.</p>
+    <h3>Shortcuts</h3>
+    <p><b>Tab</b> restarts the test. <b>Shift + Enter</b> finishes a zen test.</p>
+    <h3>FAQ</h3>
+    <p><b>What is raw WPM?</b> Your speed counting every key press, correct or not.</p>
+    <p><b>What is consistency?</b> How steady your speed was during the test. Higher means more even.</p>
+    <p><b>How do I type faster?</b> Look at the next word, not your hands. Aim for accuracy first and speed will follow.</p>
+    <p><b>Is my data saved?</b> Only your best scores and theme, in your own browser. Nothing is sent anywhere.</p>
   </section>
 </main>
 

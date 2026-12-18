@@ -59,7 +59,7 @@ function caret() {
   const x = s.offsetLeft + (inside || s === el ? 0 : s.offsetWidth);
   pointer.style.height = s.offsetHeight + "px";
   pointer.style.transform = "translate(" + x + "px," + s.offsetTop + "px)";
-  box.scrollTop = Math.max(0, el.offsetTop - 44);
+  box.scrollTop = Math.max(0, el.offsetTop - 60);
 }
 
 function reset(same) {
